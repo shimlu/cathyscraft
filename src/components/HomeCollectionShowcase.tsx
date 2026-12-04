@@ -84,6 +84,7 @@ export function HomeCollectionShowcase() {
   };
 
   const handleMouseDown = (e: React.MouseEvent) => {
+    if (e.button !== 0) return;
     const el = trackRef.current;
     if (!el) return;
     if (dragState.current.rafId) {
@@ -265,7 +266,7 @@ export function HomeCollectionShowcase() {
           onMouseMove={handleMouseMove}
           onMouseUp={endDrag}
           onMouseLeave={endDrag}
-          className={`flex overflow-x-auto no-scrollbar gap-5 pb-3 select-none touch-pan-x ${
+          className={`flex overflow-x-auto overflow-y-hidden overscroll-x-contain no-scrollbar gap-5 pb-3 select-none touch-auto ${
             isDragging
               ? "cursor-grabbing snap-none"
               : "cursor-grab snap-x snap-proximity"

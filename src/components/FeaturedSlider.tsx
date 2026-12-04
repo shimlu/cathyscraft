@@ -41,6 +41,7 @@ export function FeaturedSlider() {
   };
 
   const handleMouseDown = (e: React.MouseEvent) => {
+    if (e.button !== 0) return;
     const el = trackRef.current;
     if (!el) return;
     if (dragState.current.rafId) {
@@ -95,7 +96,7 @@ export function FeaturedSlider() {
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 sm:pb-10 border-b border-[#1E1D1A]/12">
           <div className="space-y-2.5">
             <div className="text-[11px] uppercase tracking-[0.22em] text-[#A67C4E]">
-              FEATURED DESIGNS
+              01 / FEATURED DESIGNS
             </div>
             <h2 className="font-serif text-3xl sm:text-5xl font-light tracking-[-0.02em] leading-[1.08]">
               Sculpted for Sunlit Spaces.
@@ -115,7 +116,7 @@ export function FeaturedSlider() {
           onMouseMove={handleMouseMove}
           onMouseUp={endDrag}
           onMouseLeave={endDrag}
-          className={`mt-10 flex overflow-x-auto no-scrollbar gap-6 pb-4 select-none ${
+          className={`mt-10 flex overflow-x-auto overflow-y-hidden overscroll-x-contain no-scrollbar gap-6 pb-4 select-none touch-auto ${
             isDragging
               ? "cursor-grabbing snap-none"
               : "cursor-grab snap-x snap-proximity"

@@ -53,7 +53,7 @@ const HERO_SLIDES: HeroSlide[] = [
 export function HeroSlider() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const pointerStartX = useRef<number | null>(null);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const { openProjectDrawer } = useAtelier();
 
   useEffect(() => {
@@ -67,21 +67,26 @@ export function HeroSlider() {
   const current = HERO_SLIDES[index];
 
   const handlePointerDown = (e: React.PointerEvent) => {
-    pointerStartX.current = e.clientX;
+    pointerStart.current = { x: e.clientX, y: e.clientY };
   };
 
   const handlePointerUp = (e: React.PointerEvent) => {
-    if (pointerStartX.current === null) return;
-    const diff = pointerStartX.current - e.clientX;
-    if (Math.abs(diff) > 40) {
+    if (!pointerStart.current) return;
+    const dx = pointerStart.current.x - e.clientX;
+    const dy = pointerStart.current.y - e.clientY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
       setPaused(true);
-      if (diff > 0) {
+      if (dx > 0) {
         setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
       } else {
         setIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
       }
     }
-    pointerStartX.current = null;
+    pointerStart.current = null;
+  };
+
+  const handlePointerCancel = () => {
+    pointerStart.current = null;
   };
 
   return (
@@ -92,7 +97,8 @@ export function HeroSlider() {
       <div
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
-        className="relative min-h-[560px] h-[calc(100svh-80px)] max-h-[860px] overflow-hidden bg-[#1A1D19] select-none cursor-grab active:cursor-grabbing"
+        onPointerCancel={handlePointerCancel}
+        className="relative min-h-[560px] h-[calc(100svh-80px)] max-h-[860px] overflow-hidden bg-[#1A1D19] select-none touch-pan-y cursor-grab active:cursor-grabbing"
       >
         {/* Pre-mounted, GPU-composited slides for zero-flash silky crossfades */}
         {HERO_SLIDES.map((slide, idx) => {
@@ -129,14 +135,9 @@ export function HeroSlider() {
 
         {/* Hero Content */}
         <div className="relative z-20 h-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 lg:px-14 py-8 sm:py-12 flex flex-col justify-between">
-          {/* Top Location Badge */}
-          <div className="flex items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-2.5 bg-[#111310]/80 border border-[#F7F4EE]/15 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-[#F7F4EE]/90">
-              <span className="w-1.5 h-1.5 bg-[#A67C4E]" />
-              <span>TORIL · DAVAO CITY · PHILIPPINES</span>
-            </div>
-
-            <div className="text-[11px] uppercase tracking-[0.22em] text-[#F7F4EE]/75 tabular-nums">
+          {/* Top Slide Counter */}
+          <div className="flex items-center justify-end">
+            <div className="text-[11px] uppercase tracking-[0.22em] text-[#F7F4EE]/75 tabular-nums whitespace-nowrap">
               0{index + 1} / 0{HERO_SLIDES.length}
             </div>
           </div>

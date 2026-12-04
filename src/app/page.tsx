@@ -57,13 +57,42 @@ export default function HomePage() {
       {/* 1. Full-Bleed Tropical Retreat Hero (100svh) */}
       <HeroSlider />
 
-      {/* 2. The Artisan Manifesto (Sun-Bleached Sand #F7F4EE) */}
+      {/* 2. Smooth Horizontal Featured Commissions Slider */}
+      <FeaturedSlider />
+
+      {/* 3. Curated Outdoor Collections Index (Interactive Filterable Catalog) */}
       <section className="bg-[#F7F4EE] text-[#1E1D1A] py-20 lg:py-28">
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#1E1D1A]/12 pb-16 lg:pb-20">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10">
+            <div className="space-y-3">
+              <div className="text-[11px] uppercase tracking-[0.22em] text-[#A67C4E]">
+                02 / CURATED COLLECTIONS
+              </div>
+              <h2 className="font-serif text-3xl sm:text-5xl font-light tracking-[-0.02em]">
+                The Outdoor Index.
+              </h2>
+            </div>
+
+            <Link
+              href="/collections"
+              className="inline-flex items-center gap-2 px-5 py-3 border border-[#1E1D1A] bg-[#F7F4EE] text-[11px] uppercase tracking-[0.2em] font-medium text-[#1E1D1A] hover:bg-[#1A1D19] hover:text-[#F7F4EE] transition-colors self-start md:self-auto"
+            >
+              View All Designs
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.25} />
+            </Link>
+          </Reveal>
+
+          <HomeCollectionShowcase />
+        </div>
+      </section>
+
+      {/* 4. The Artisan Manifesto (Warm Travertine #EDE8DE) */}
+      <section className="bg-[#EDE8DE] text-[#1E1D1A] border-t border-[#1E1D1A]/12 py-16 lg:py-24">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#1E1D1A]/12 pb-14 lg:pb-18">
             <Reveal className="lg:col-span-4 lg:pr-10 pb-6 lg:pb-0 lg:border-r border-[#1E1D1A]/12">
               <div className="text-[11px] uppercase tracking-[0.22em] text-[#A67C4E]">
-                01 / MANIFESTO
+                03 / MANIFESTO
               </div>
               <div className="mt-3 text-xs text-[#6F6A61] font-light">
                 Davao Craftsmanship · Tropical Architecture
@@ -83,7 +112,7 @@ export default function HomePage() {
           </div>
 
           {/* 3-Column Shift Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#1E1D1A]/12 pt-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#1E1D1A]/12 pt-12">
             {SHIFT_PILLARS.map((pillar, idx) => (
               <Reveal
                 key={pillar.index}
@@ -102,35 +131,6 @@ export default function HomePage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 3. Smooth Horizontal Featured Commissions Slider */}
-      <FeaturedSlider />
-
-      {/* 4. Curated Outdoor Collections Index (Interactive Filterable Catalog) */}
-      <section className="bg-[#F7F4EE] text-[#1E1D1A] py-20 lg:py-28">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-10 lg:px-14">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10">
-            <div className="space-y-3">
-              <div className="text-[11px] uppercase tracking-[0.22em] text-[#A67C4E]">
-                03 / CURATED COLLECTIONS
-              </div>
-              <h2 className="font-serif text-3xl sm:text-5xl font-light tracking-[-0.02em]">
-                The Outdoor Index.
-              </h2>
-            </div>
-
-            <Link
-              href="/collections"
-              className="inline-flex items-center gap-2 px-5 py-3 border border-[#1E1D1A] bg-[#F7F4EE] text-[11px] uppercase tracking-[0.2em] font-medium text-[#1E1D1A] hover:bg-[#1A1D19] hover:text-[#F7F4EE] transition-colors self-start md:self-auto"
-            >
-              View All Designs
-              <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.25} />
-            </Link>
-          </Reveal>
-
-          <HomeCollectionShowcase />
         </div>
       </section>
 
